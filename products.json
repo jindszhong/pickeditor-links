@@ -6,7 +6,14 @@
       "category": "패션잡화",
       "cover": "cover-no2.jpg",
       "url": "https://s.zigzag.kr/abr/UPWHyfGr1f",
-      "platform": "지그재그"
+      "platform": "지그재그",
+      "rating": 4.8,
+      "reviews": 450,
+      "discount_rate": 25,
+      "original_price": 52900,
+      "sale_price": 49720,
+      "final_price": 39770,
+      "lowest_label": "최저가도전"
     }
   ],
   "updated": "2026-12-26"
