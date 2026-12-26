@@ -4,54 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>픽에디터 | PICK EDITOR</title>
-<meta name="description" content="20-30대 여성을 위한 데일리 패션·뷰티 픽">
+<meta name="description" content="영상 속 상품, 번호로 바로 찾기">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf8f5;--surface:#ffffff;--text:#211f1c;--dim:#8a8378;--border:#e8e2d9;--accent:#b9975b;--ink:#111110;--radius:16px;color-scheme:light dark}
+:root{--bg:#faf8f5;--surface:#fff;--text:#211f1c;--dim:#8a8378;--border:#e8e2d9;--accent:#b9975b;--ink:#111110;--radius:18px;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#111110;--surface:#1c1b19;--text:#f3efe8;--dim:#a39a8c;--border:#2e2c28;--accent:#c9a86a;--ink:#f3efe8}}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
-main{max-width:576px;margin:0 auto;padding:0 20px 40px}
-.font-display{font-family:"Playfair Display","Times New Roman",serif}
-header{padding-top:32px;text-align:center}
-header img{width:80px;height:80px;border-radius:50%;object-fit:cover;outline:1px solid var(--border)}
-header h1{font-size:28px;font-weight:600;letter-spacing:.04em;margin-top:16px}
+main{max-width:560px;margin:0 auto;padding:0 16px 36px}
+.font-display{font-family:"Playfair Display",serif}
+header{padding:24px 0 4px;text-align:center}
+header img{width:64px;height:64px;border-radius:50%;object-fit:cover;outline:1px solid var(--border)}
+header h1{font-size:24px;font-weight:600;letter-spacing:.04em;margin-top:10px}
 header h1 em{font-style:italic;font-weight:500}
-header .ko{font-size:14px;font-weight:500;margin-top:8px}
-header .tag{font-size:13px;color:var(--dim);margin-top:4px}
-.goldline{width:40px;height:1px;background:var(--accent);margin:20px auto 0}
-.disclosure{font-size:11px;color:var(--dim);text-align:center;line-height:1.7;margin-top:20px}
-.search{width:100%;margin-top:20px;padding:12px 20px;border:1px solid var(--border);border-radius:999px;font-size:14px;background:var(--surface);color:var(--text);outline:none;min-height:44px}
+header .tag{font-size:13px;color:var(--dim);margin-top:6px}
+.searchwrap{position:sticky;top:0;z-index:10;background:var(--bg);padding:14px 0 10px}
+.search{width:100%;padding:14px 20px;border:1.5px solid var(--ink);border-radius:999px;font-size:16px;background:var(--surface);color:var(--text);outline:none;min-height:50px;text-align:center}
 .search::placeholder{color:var(--dim)}
-.search:focus{border-color:var(--accent)}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
-.chip{padding:6px 16px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid var(--border);background:var(--surface);color:var(--dim);cursor:pointer;min-height:36px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.chip{padding:7px 16px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid var(--border);background:var(--surface);color:var(--dim);cursor:pointer;min-height:36px}
 .chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.hero{display:block;background:var(--surface);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;margin-top:24px;outline:1px solid var(--border);box-shadow:0 10px 36px rgba(30,25,18,.10)}
+.hero{display:block;background:var(--surface);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;margin-top:14px;outline:1px solid var(--border);box-shadow:0 10px 36px rgba(30,25,18,.10)}
 .cover{position:relative}
 .cover img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-.no-badge{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);color:#fff;font-weight:600;font-size:16px;padding:6px 14px;border-radius:999px}
-.new-badge{position:absolute;top:12px;right:12px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;padding:6px 12px;border-radius:999px}
-.hero .body{padding:16px 20px}
-.meta{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--dim)}
-.hero .name{font-size:17px;font-weight:600;line-height:1.35;margin-top:4px}
-.row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
-.price{font-size:18px;font-weight:700}
-.buy{background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;padding:10px 20px;border-radius:999px}
-.allpicks{margin-top:32px}
-.allpicks h2{display:inline;font-size:18px;font-weight:600;letter-spacing:.04em}
-.allpicks span{font-size:12px;color:var(--dim);margin-left:8px;vertical-align:middle}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.no-badge{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.75);color:#fff;font-weight:700;font-size:20px;padding:8px 18px;border-radius:999px}
+.new-badge{position:absolute;top:14px;right:14px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;padding:7px 12px;border-radius:999px}
+.body{padding:16px}
+.meta{font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--accent)}
+.name{font-size:17px;font-weight:600;line-height:1.4;margin-top:5px}
+.buy{display:block;text-align:center;background:var(--ink);color:var(--bg);font-size:16px;font-weight:700;padding:15px;border-radius:999px;margin-top:14px}
+.allpicks{margin-top:28px}
+.allpicks h2{font-size:18px;font-weight:600;letter-spacing:.04em}
+.allpicks .sub{font-size:12px;color:var(--dim);margin-left:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .card{display:block;background:var(--surface);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;outline:1px solid var(--border)}
-.card .no-badge{font-size:13px;padding:4px 10px}
-.card .body{padding:12px 14px}
-.card .meta{font-size:10px}
-.card .name{font-size:14px;font-weight:600;line-height:1.4;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
-.card .price{font-size:15px;margin-top:8px}
+.card .cover img{aspect-ratio:1/1}
+.card .no-badge{font-size:15px;padding:5px 12px;top:10px;left:10px}
+.card .body{padding:12px}
+.card .name{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
+.card .buy{font-size:14px;padding:11px;margin-top:10px}
 .empty{text-align:center;color:var(--dim);padding:64px 0;font-size:14px;display:none}
-footer{margin-top:48px;text-align:center}
-footer p{font-size:11px;color:var(--dim);line-height:1.8;margin-top:16px}
+footer{margin-top:44px;text-align:center}
+.goldline{width:40px;height:1px;background:var(--accent);margin:0 auto}
+footer p{font-size:11px;color:var(--dim);line-height:1.8;margin-top:14px}
 </style>
 </head>
 <body>
@@ -59,36 +55,31 @@ footer p{font-size:11px;color:var(--dim);line-height:1.8;margin-top:16px}
 <header>
 <img src="avatar.png" alt="Pick Editor">
 <h1 class="font-display">Pick <em>Editor</em></h1>
-<p class="ko">픽에디터</p>
-<p class="tag">20-30대 여성을 위한 데일리 패션·뷰티 픽</p>
-<div class="goldline"></div>
+<p class="tag">영상 속 상품, 번호로 바로 찾으세요</p>
 </header>
-<p class="disclosure">[광고] 본 링크를 통해 구매가 발생할 경우 일정 수수료를 제공받습니다.</p>
-<input class="search" id="q" type="search" placeholder="영상 속 번호나 상품명으로 찾기 (예: 2, 머플러)">
+<div class="searchwrap">
+<input class="search" id="q" type="search" inputmode="search" placeholder="🔎 영상 속 번호 입력 (예: 2)">
 <div class="chips" id="chips"></div>
+</div>
 <div id="hero"></div>
 <section class="allpicks" id="allpicks" style="display:none">
-<h2 class="font-display">All Picks</h2><span>영상 속 번호와 맞춰보세요</span>
+<h2 class="font-display" style="display:inline">All Picks</h2><span class="sub">최신순 · 번호를 맞춰보세요</span>
 <div class="grid" id="grid"></div>
 </section>
 <p class="empty" id="empty">찾는 상품이 없어요. 번호를 다시 확인해 주세요.</p>
-<footer><div class="goldline"></div><p>가격은 지그재그 기준이며 변동될 수 있어요.<br>가상인물 포함</p></footer>
+<footer><div class="goldline"></div><p>가격은 각 플랫폼 기준이며 변동될 수 있어요.</p></footer>
 </main>
 <script>
-let products=[],cat='';
+let products=[],filter='';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function heroCard(p){return `<a class="hero" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer sponsored">
-<div class="cover"><img src="${esc(p.cover)}" alt="No.${p.no}"><span class="no-badge font-display">No.${p.no}</span><span class="new-badge">NEW</span></div>
-<div class="body"><div class="meta">${esc(p.platform)} · ${esc(p.category)}</div><div class="name">${esc(p.name)}</div>
-<div class="row"><div class="price">${p.price.toLocaleString('ko-KR')}원</div><div class="buy">구매하기</div></div></div></a>`}
-function card(p){return `<a class="card" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer sponsored">
-<div class="cover"><img src="${esc(p.cover)}" alt="No.${p.no}"><span class="no-badge font-display">No.${p.no}</span></div>
-<div class="body"><div class="meta">${esc(p.platform)} · ${esc(p.category)}</div><div class="name">${esc(p.name)}</div>
-<div class="price">${p.price.toLocaleString('ko-KR')}원</div></div></a>`}
+const inner=(p,hero)=>`<div class="cover"><img src="${esc(p.cover)}" alt="No.${p.no}" loading="${hero?'eager':'lazy'}"><span class="no-badge font-display">No.${p.no}</span>${hero?'<span class="new-badge">NEW</span>':''}</div>
+<div class="body"><div class="meta">${esc(p.platform)}${p.category?' · '+esc(p.category):''}</div><div class="name">${esc(p.name)}</div><span class="buy">구매하기 →</span></div>`;
+const heroCard=p=>`<a class="hero" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer sponsored">${inner(p,true)}</a>`;
+const card=p=>`<a class="card" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer sponsored">${inner(p,false)}</a>`;
 function render(){
  const v=document.getElementById('q').value.trim().toLowerCase().replace(/^(no\.?|#)/,'');
- const filtered=products.filter(p=>(!cat||p.category===cat)&&(!v||String(p.no)===v||p.name.toLowerCase().includes(v)||p.category.toLowerCase().includes(v)));
- const searching=!!v||!!cat;
+ const filtered=products.filter(p=>(!filter||p.platform===filter||p.category===filter)&&(!v||String(p.no)===v||p.name.toLowerCase().includes(v)||p.platform.toLowerCase().includes(v)||(p.category||'').toLowerCase().includes(v)));
+ const searching=!!v||!!filter;
  document.getElementById('empty').style.display=filtered.length?'none':'block';
  if(!searching&&filtered.length){
    document.getElementById('hero').innerHTML=heroCard(filtered[0]);
@@ -98,21 +89,19 @@ function render(){
  }else{
    document.getElementById('hero').innerHTML='';
    document.getElementById('allpicks').style.display=filtered.length?'block':'none';
-   document.querySelector('.allpicks h2').style.display=searching?'none':'inline';
-   document.querySelector('.allpicks span').style.display=searching?'none':'inline';
    document.getElementById('grid').innerHTML=filtered.map(card).join('');
  }
 }
 function renderChips(){
- const cats=[...new Set(products.map(p=>p.category))];
+ const vals=[...new Set(products.flatMap(p=>[p.platform,p.category]).filter(Boolean))];
  const el=document.getElementById('chips');
- if(cats.length<2){el.innerHTML='';return}
- el.innerHTML=['',...cats].map(c=>`<button class="chip${cat===c?' active':''}" data-cat="${esc(c)}">${c||'전체'}</button>`).join('');
- el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=(cat===b.dataset.cat&&b.dataset.cat)?'':b.dataset.cat;renderChips();render()});
+ if(vals.length<2){el.innerHTML='';return}
+ el.innerHTML=['',...vals].map(c=>`<button class="chip${filter===c?' active':''}" data-v="${esc(c)}">${c||'전체'}</button>`).join('');
+ el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filter=(filter===b.dataset.v&&b.dataset.v)?'':b.dataset.v;renderChips();render()});
 }
 fetch('products.json?v='+Date.now()).then(r=>r.json()).then(d=>{
  products=d.products.slice().sort((a,b)=>b.no-a.no);renderChips();render();
-}).catch(()=>{document.getElementById('empty').textContent='상품을 불러오지 못했어요.';document.getElementById('empty').style.display='block'});
+}).catch(()=>{const e=document.getElementById('empty');e.textContent='상품을 불러오지 못했어요.';e.style.display='block'});
 document.getElementById('q').addEventListener('input',render);
 </script>
 </body>
