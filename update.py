@@ -8,7 +8,7 @@ import argparse, html, json, os, re, sys, urllib.parse, urllib.request, datetime
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 p=argparse.ArgumentParser()
 p.add_argument('--no',type=int);p.add_argument('--name');p.add_argument('--category',default='패션잡화')
-p.add_argument('--cover');p.add_argument('--url');p.add_argument('--platform',default='지그재그')
+p.add_argument('--cover');p.add_argument('--url');p.add_argument('--platform',default=None,help='내부 호환용, UI에 표시하지 않음')
 p.add_argument('--remove',type=int);p.add_argument('--regen',action='store_true');p.add_argument('--sync-all',action='store_true',help='모든 상품 링크에서 가격/평점 재동기화')
 p.add_argument('--rating',type=float);p.add_argument('--reviews',type=int)
 p.add_argument('--discount-rate',type=int);p.add_argument('--original-price',type=int)
@@ -40,7 +40,7 @@ def fetch(url,no):
         from PIL import Image;import io
         im=Image.open(io.BytesIO(raw)).convert('RGB');im.thumbnail((1000,1000));im.save(cover,quality=88)
     except Exception: open(cover,'wb').write(raw)
-    info=dict(name=name,cover=cover,platform='지그재그' if 'zigzag' in url+final else None)
+    info=dict(name=name,cover=cover)  # 플랫폼명은 UI/데이터에 저장하지 않음
     # 페이지 JSON/텍스트에 있으면 자동 동기화, 없으면 CLI 보정값 사용
     info['final_price']=num(page,[r'"discountPrice"\s*:\s*(\d+)',r'([\d,]+)\s*원\s*최저가'])
     info['original_price']=num(page,[r'"(?:originalPrice|regularPrice|listPrice)"\s*:\s*(\d+)'])
@@ -63,11 +63,12 @@ elif not a.regen:
     info=fetch(a.url,a.no) if not(a.name and a.cover) else {}
     old=next((x for x in d['products'] if x['no']==a.no),{})
     x={**old,**info,'no':a.no,'url':a.url,'category':a.category}
-    for k in ['name','cover','platform','rating','reviews','discount_rate','original_price','sale_price','final_price']:
+    for k in ['name','cover','rating','reviews','discount_rate','original_price','sale_price','final_price']:
         v=getattr(a,k,None)
         if v is not None: x[k]=v
     x.setdefault('lowest_label','최저가도전')
     d['products']=[y for y in d['products'] if y['no']!=a.no]+[x]
+for _x in d['products']: _x.pop('platform',None)
 d['products'].sort(key=lambda x:-x['no']);d['updated']=datetime.date.today().isoformat()
 json.dump(d,open('products.json','w'),ensure_ascii=False,indent=2)
 e=lambda s:html.escape(str(s),quote=True)
@@ -84,11 +85,11 @@ def card(x,hero=False,idx=1,total=1):
     cls='hero' if hero else 'card'
     badge='<span class="new">NEW ✦</span>' if hero else ''
     count=f'<span class="count">{idx:02d} / {total:02d}</span>' if hero else ''
-    return f'''<a class="{cls}" data-no="{x['no']}" data-price="{x.get('final_price') or x.get('sale_price') or 0}" data-rating="{x.get('rating') or 0}" data-platform="{e(x.get('platform',''))}" data-category="{e(x.get('category',''))}" href="{e(x['url'])}" target="_blank" rel="noopener sponsored">
+    return f'''<a class="{cls}" data-no="{x['no']}" data-price="{x.get('final_price') or x.get('sale_price') or 0}" data-rating="{x.get('rating') or 0}" data-category="{e(x.get('category',''))}" href="{e(x['url'])}" target="_blank" rel="noopener sponsored">
 <div class="cover"><img src="{e(x['cover'])}" alt="{e(x['name'])}">{badge}{count}</div>
 <div class="body"><div class="meta">{e(x.get('category',''))}</div>
 <div class="name">{e(x['name'])}</div>{price(x,hero)}
-<div class="row"><span class="platform">{e(x.get('platform',''))}</span><span class="buy">구매하기 ↗</span></div></div></a>'''
+<div class="row"><span class="buy">구매하기 ↗</span></div></div></a>'''
 prods=d['products'];total=len(prods)
 hero=card(prods[0],True,1,total) if prods else ''
 grid=''.join(card(x,False,i+1,total) for i,x in enumerate(prods))
@@ -115,13 +116,13 @@ a{{color:inherit;text-decoration:none}}.hero,.card{{display:block;background:#ff
 .rating{{color:#f5a400;font-weight:700;font-size:14px}}.rating span{{color:#555;font-weight:500}}
 .orig{{margin-top:8px;color:#999}}.orig b{{color:#222}}.sale{{font-size:20px;font-weight:700;margin-top:2px}}
 .final{{font-size:24px;font-weight:900;color:#f04438;margin-top:1px}}.final small{{font-size:13px}}
-.row{{display:flex;align-items:center;gap:10px;margin-top:14px}}.platform{{border:1px solid #ddd4c6;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700}}
+.row{{display:flex;align-items:center;gap:10px;margin-top:14px}}
 .buy{{margin-left:auto;background:#111;color:#fff;border-radius:999px;padding:14px 34px;font-weight:700;font-size:15px}}
 .section{{display:flex;align-items:center;margin:34px 2px 14px}}.section h2{{font-size:21px}}.section span{{margin-left:auto;color:#8a8174;font-size:12px}}
 .grid{{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}}
 .card .body{{padding:13px}}.card .name{{font-size:15px;line-height:1.35;min-height:41px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 .card .rating{{font-size:12px}}.card .orig{{font-size:12px}}.card .sale{{font-size:15px}}.card .final{{font-size:17px}}
-.card .row{{display:block}}.card .platform{{display:inline-block}}.card .buy{{display:block;text-align:center;margin:10px 0 0;padding:11px}}
+.card .row{{display:block}}.card .buy{{display:block;text-align:center;margin:10px 0 0;padding:11px}}
 footer{{text-align:center;color:#99917f;font-size:11px;margin-top:34px;line-height:1.7}}
 @media(max-width:380px){{h1{{font-size:36px}}.name{{font-size:23px}}.buy{{padding:13px 22px}}}}
 </style></head><body><main>
@@ -134,14 +135,13 @@ footer{{text-align:center;color:#99917f;font-size:11px;margin-top:34px;line-heig
 <section class="grid" id="grid">{grid}</section><div class="toast" id="toast">링크가 복사됐어요</div>
 <script>
 const grid=document.getElementById('grid'),menu=document.getElementById('menu'),toast=document.getElementById('toast');
-// 메뉴에 실제 카테고리/플랫폼 필터 자동 추가
+// 메뉴에 실제 카테고리 필터만 자동 추가
 [...new Set([...grid.children].map(c=>c.dataset.category).filter(Boolean))].forEach(v=>{{const b=document.createElement('button');b.textContent=v;b.dataset.filter=v;menu.appendChild(b)}});
-[...new Set([...grid.children].map(c=>c.dataset.platform).filter(Boolean))].forEach(v=>{{const b=document.createElement('button');b.textContent=v+' 상품';b.dataset.filter=v;menu.appendChild(b)}});
 function showToast(t){{toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200)}}
 const menuBtn=document.getElementById('menuBtn');
 menuBtn.onclick=e=>{{e.stopPropagation();menu.hidden=!menu.hidden;menuBtn.setAttribute('aria-expanded',!menu.hidden)}};
 document.addEventListener('click',e=>{{if(!menu.contains(e.target))menu.hidden=true}});
-function filter(v){{[...grid.children].forEach(c=>c.style.display=(v==='all'||c.dataset.category===v||c.dataset.platform===v)?'':'none');
+function filter(v){{[...grid.children].forEach(c=>c.style.display=(v==='all'||c.dataset.category===v)?'':'none');
  document.getElementById('gridSection').scrollIntoView({{behavior:'smooth'}});menu.hidden=true}}
 menu.addEventListener('click',e=>{{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.filter)filter(b.dataset.filter);
@@ -152,7 +152,7 @@ document.getElementById('sortSel').onchange=e=>{{const v=e.target.value,cards=[.
  const key={{latest:c=>- +c.dataset.no,priceAsc:c=>+c.dataset.price||1e18,priceDesc:c=>-(+c.dataset.price||0),rating:c=>-(+c.dataset.rating||0)}}[v];
  cards.sort((a,b)=>key(a)-key(b)).forEach(c=>grid.appendChild(c));showToast(e.target.selectedOptions[0].textContent+'으로 정렬했어요')}};
 </script>
-<footer>가격은 각 플랫폼 기준이며 변동될 수 있어요.<br>Pick Editor가 엄선한 링크로 외부 쇼핑몰로 이동합니다.</footer>
+<footer>가격은 변동될 수 있어요.<br>Pick Editor가 엄선한 상품입니다.</footer>
 </main></body></html>'''
 open('index.html','w').write(page)
 print('regenerated mockup layout, products',total)

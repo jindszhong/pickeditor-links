@@ -20,13 +20,13 @@ a{color:inherit;text-decoration:none}.hero,.card{display:block;background:#fffdf
 .rating{color:#f5a400;font-weight:700;font-size:14px}.rating span{color:#555;font-weight:500}
 .orig{margin-top:8px;color:#999}.orig b{color:#222}.sale{font-size:20px;font-weight:700;margin-top:2px}
 .final{font-size:24px;font-weight:900;color:#f04438;margin-top:1px}.final small{font-size:13px}
-.row{display:flex;align-items:center;gap:10px;margin-top:14px}.platform{border:1px solid #ddd4c6;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700}
+.row{display:flex;align-items:center;gap:10px;margin-top:14px}
 .buy{margin-left:auto;background:#111;color:#fff;border-radius:999px;padding:14px 34px;font-weight:700;font-size:15px}
 .section{display:flex;align-items:center;margin:34px 2px 14px}.section h2{font-size:21px}.section span{margin-left:auto;color:#8a8174;font-size:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .card .body{padding:13px}.card .name{font-size:15px;line-height:1.35;min-height:41px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .rating{font-size:12px}.card .orig{font-size:12px}.card .sale{font-size:15px}.card .final{font-size:17px}
-.card .row{display:block}.card .platform{display:inline-block}.card .buy{display:block;text-align:center;margin:10px 0 0;padding:11px}
+.card .row{display:block}.card .buy{display:block;text-align:center;margin:10px 0 0;padding:11px}
 footer{text-align:center;color:#99917f;font-size:11px;margin-top:34px;line-height:1.7}
 @media(max-width:380px){h1{font-size:36px}.name{font-size:23px}.buy{padding:13px 22px}}
 </style></head><body><main>
@@ -34,27 +34,26 @@ footer{text-align:center;color:#99917f;font-size:11px;margin-top:34px;line-heigh
 <div class="icons"><button class="iconbtn" id="menuBtn" aria-label="메뉴" aria-expanded="false">☰</button>
 <nav class="menu" id="menu" hidden><button data-filter="all">전체 상품</button><button data-goto="latest">가장 최근 상품</button><button data-goto="grid">최신 상품 목록</button></nav></div></header>
 <div class="latest" id="latest"><span class="pill">LATEST</span><span>✦ 가장 최근에 추가된 상품</span><time>2026. 12. 26 업데이트</time></div>
-<a class="hero" data-no="2" data-price="39770" data-rating="4.8" data-platform="지그재그" data-category="패션잡화" href="https://s.zigzag.kr/abr/UPWHyfGr1f" target="_blank" rel="noopener sponsored">
+<a class="hero" data-no="2" data-price="39770" data-rating="4.8" data-category="패션잡화" href="https://s.zigzag.kr/abr/UPWHyfGr1f" target="_blank" rel="noopener sponsored">
 <div class="cover"><img src="cover-no2.jpg" alt="베이델리 [MADE/속기모]리츠 피그먼트 와이드 절개 트레이닝 팬츠"><span class="new">NEW ✦</span><span class="count">01 / 01</span></div>
 <div class="body"><div class="meta">패션잡화</div>
 <div class="name">베이델리 [MADE/속기모]리츠 피그먼트 와이드 절개 트레이닝 팬츠</div><div class="rating">★ 4.8 <span>리뷰 450</span></div><div class="orig"><b>25%</b> <s>52,900원</s></div><div class="sale">49,720원</div><div class="final">39,770원 <small>최저가도전</small></div>
-<div class="row"><span class="platform">지그재그</span><span class="buy">구매하기 ↗</span></div></div></a>
+<div class="row"><span class="buy">구매하기 ↗</span></div></div></a>
 <div class="section" id="gridSection"><h2>최신 상품 •</h2><span><button class="allbtn" id="allBtn">전체 1개</button>|<select id="sortSel" aria-label="정렬"><option value="latest">최신순</option><option value="priceAsc">가격 낮은순</option><option value="priceDesc">가격 높은순</option><option value="rating">평점순</option></select></span></div>
-<section class="grid" id="grid"><a class="card" data-no="2" data-price="39770" data-rating="4.8" data-platform="지그재그" data-category="패션잡화" href="https://s.zigzag.kr/abr/UPWHyfGr1f" target="_blank" rel="noopener sponsored">
+<section class="grid" id="grid"><a class="card" data-no="2" data-price="39770" data-rating="4.8" data-category="패션잡화" href="https://s.zigzag.kr/abr/UPWHyfGr1f" target="_blank" rel="noopener sponsored">
 <div class="cover"><img src="cover-no2.jpg" alt="베이델리 [MADE/속기모]리츠 피그먼트 와이드 절개 트레이닝 팬츠"></div>
 <div class="body"><div class="meta">패션잡화</div>
 <div class="name">베이델리 [MADE/속기모]리츠 피그먼트 와이드 절개 트레이닝 팬츠</div><div class="rating">★ 4.8 <span>리뷰 450</span></div><div class="orig"><b>25%</b> <s>52,900원</s></div><div class="sale">49,720원</div><div class="final">39,770원 <small>최저가도전</small></div>
-<div class="row"><span class="platform">지그재그</span><span class="buy">구매하기 ↗</span></div></div></a></section><div class="toast" id="toast">링크가 복사됐어요</div>
+<div class="row"><span class="buy">구매하기 ↗</span></div></div></a></section><div class="toast" id="toast">링크가 복사됐어요</div>
 <script>
 const grid=document.getElementById('grid'),menu=document.getElementById('menu'),toast=document.getElementById('toast');
-// 메뉴에 실제 카테고리/플랫폼 필터 자동 추가
+// 메뉴에 실제 카테고리 필터만 자동 추가
 [...new Set([...grid.children].map(c=>c.dataset.category).filter(Boolean))].forEach(v=>{const b=document.createElement('button');b.textContent=v;b.dataset.filter=v;menu.appendChild(b)});
-[...new Set([...grid.children].map(c=>c.dataset.platform).filter(Boolean))].forEach(v=>{const b=document.createElement('button');b.textContent=v+' 상품';b.dataset.filter=v;menu.appendChild(b)});
 function showToast(t){toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200)}
 const menuBtn=document.getElementById('menuBtn');
 menuBtn.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden;menuBtn.setAttribute('aria-expanded',!menu.hidden)};
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.hidden=true});
-function filter(v){[...grid.children].forEach(c=>c.style.display=(v==='all'||c.dataset.category===v||c.dataset.platform===v)?'':'none');
+function filter(v){[...grid.children].forEach(c=>c.style.display=(v==='all'||c.dataset.category===v)?'':'none');
  document.getElementById('gridSection').scrollIntoView({behavior:'smooth'});menu.hidden=true}
 menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.filter)filter(b.dataset.filter);
@@ -65,5 +64,5 @@ document.getElementById('sortSel').onchange=e=>{const v=e.target.value,cards=[..
  const key={latest:c=>- +c.dataset.no,priceAsc:c=>+c.dataset.price||1e18,priceDesc:c=>-(+c.dataset.price||0),rating:c=>-(+c.dataset.rating||0)}[v];
  cards.sort((a,b)=>key(a)-key(b)).forEach(c=>grid.appendChild(c));showToast(e.target.selectedOptions[0].textContent+'으로 정렬했어요')};
 </script>
-<footer>가격은 각 플랫폼 기준이며 변동될 수 있어요.<br>Pick Editor가 엄선한 링크로 외부 쇼핑몰로 이동합니다.</footer>
+<footer>가격은 변동될 수 있어요.<br>Pick Editor가 엄선한 상품입니다.</footer>
 </main></body></html>
