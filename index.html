@@ -31,7 +31,7 @@ footer{text-align:center;color:#99917f;font-size:11px;margin-top:34px;line-heigh
 @media(max-width:380px){h1{font-size:36px}.name{font-size:23px}.buy{padding:13px 22px}}
 </style></head><body><main>
 <header><div><h1>Pick Editor <i>•</i></h1><p class="tag">에디터가 직접 고른 쇼핑 링크</p></div>
-<div class="icons"><button class="iconbtn" id="shareBtn" aria-label="공유하기">⇪</button><button class="iconbtn" id="menuBtn" aria-label="메뉴" aria-expanded="false">☰</button>
+<div class="icons"><button class="iconbtn" id="menuBtn" aria-label="메뉴" aria-expanded="false">☰</button>
 <nav class="menu" id="menu" hidden><button data-filter="all">전체 상품</button><button data-goto="latest">가장 최근 상품</button><button data-goto="grid">최신 상품 목록</button></nav></div></header>
 <div class="latest" id="latest"><span class="pill">LATEST</span><span>✦ 가장 최근에 추가된 상품</span><time>2026. 12. 26 업데이트</time></div>
 <a class="hero" data-no="2" data-price="39770" data-rating="4.8" data-platform="지그재그" data-category="패션잡화" href="https://s.zigzag.kr/abr/UPWHyfGr1f" target="_blank" rel="noopener sponsored">
@@ -51,8 +51,6 @@ const grid=document.getElementById('grid'),menu=document.getElementById('menu'),
 [...new Set([...grid.children].map(c=>c.dataset.category).filter(Boolean))].forEach(v=>{const b=document.createElement('button');b.textContent=v;b.dataset.filter=v;menu.appendChild(b)});
 [...new Set([...grid.children].map(c=>c.dataset.platform).filter(Boolean))].forEach(v=>{const b=document.createElement('button');b.textContent=v+' 상품';b.dataset.filter=v;menu.appendChild(b)});
 function showToast(t){toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200)}
-document.getElementById('shareBtn').onclick=async()=>{const d={title:document.title,text:'Pick Editor 에디터가 직접 고른 쇼핑 링크',url:location.href};
- if(navigator.share){try{await navigator.share(d)}catch(e){}}else{try{await navigator.clipboard.writeText(location.href);showToast('링크가 복사됐어요')}catch(e){prompt('링크를 복사하세요',location.href)}}};
 const menuBtn=document.getElementById('menuBtn');
 menuBtn.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden;menuBtn.setAttribute('aria-expanded',!menu.hidden)};
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.hidden=true});
