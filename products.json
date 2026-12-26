@@ -1,6 +1,20 @@
 {
   "products": [
     {
+      "name": "미쏘 하이넥 페이크퍼 집업_MIWJLH131C",
+      "cover": "cover-no4.jpg",
+      "final_price": 79920,
+      "original_price": 159000,
+      "sale_price": 99900,
+      "discount_rate": 50,
+      "reviews": 11,
+      "rating": 5.0,
+      "no": 4,
+      "url": "https://s.zigzag.kr/abr/ahIqrrjTC2",
+      "category": "여성아우터",
+      "lowest_label": "최저가도전"
+    },
+    {
       "name": "리끌로우 [빠른배송] 몽실 울터치 니트 머플러목도리 17종 선물 코디 커플 추천 폭닥폭닥 쿨톤 웜톤 /스카프,목도리,머플러,넥워머,쁘띠목도리,숄머플러",
       "cover": "cover-no3.jpg",
       "final_price": 15330,
@@ -29,5 +43,5 @@
       "lowest_label": "최저가도전"
     }
   ],
-  "updated": "2026-12-26"
+  "updated": "2026-12-27"
 }
