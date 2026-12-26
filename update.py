@@ -27,8 +27,13 @@ def fetch(url,no):
     final,page=get(url)
     qs=urllib.parse.parse_qs(urllib.parse.urlparse(final).query)
     pid=(qs.get('product_id') or [None])[0];shop=(qs.get('shop_id') or [None])[0]
+    catalog=''
     if pid and shop:
         _,page=get(f'https://store.zigzag.kr/bridges/creator-lounge/pdp?product_id={pid}&shop_id={shop}')
+    if pid:
+        try: _,catalog=get(f'https://zigzag.kr/catalog/products/{pid}')
+        except Exception as e: print('catalog fetch failed',e)
+    page=page+'\n'+catalog
     def og(prop):
         m=re.search(r'<meta[^>]+property="'+prop+r'"[^>]+content="([^"]*)"',page)
         return html.unescape(m.group(1)) if m else None
@@ -42,13 +47,14 @@ def fetch(url,no):
     except Exception: open(cover,'wb').write(raw)
     info=dict(name=name,cover=cover)  # 플랫폼명은 UI/데이터에 저장하지 않음
     # 페이지 JSON/텍스트에 있으면 자동 동기화, 없으면 CLI 보정값 사용
-    info['final_price']=num(page,[r'"discountPrice"\s*:\s*(\d+)',r'([\d,]+)\s*원\s*최저가'])
-    info['original_price']=num(page,[r'"(?:originalPrice|regularPrice|listPrice)"\s*:\s*(\d+)'])
-    info['sale_price']=num(page,[r'"(?:salePrice|sellingPrice|discountedPrice)"\s*:\s*(\d+)'])
-    info['discount_rate']=num(page,[r'"(?:discountRate|discountPercent)"\s*:\s*(\d+)'])
-    info['reviews']=num(page,[r'"(?:reviewCount|reviewsCount)"\s*:\s*(\d+)',r'리뷰\s*([\d,]+)'])
-    m=re.search(r'"(?:rating|reviewScore|averageRating)"\s*:\s*([0-9.]+)',page) or re.search(r'★\s*([0-9.]+)',page)
-    info['rating']=float(m.group(1)) if m else None
+    # 지그재그 카탈로그 SSR: 1st=원가 2nd=판매가 3rd=최저가, review_rating/리뷰수/discount_rate
+    info['final_price']=num(page,[r'\\?"3rd_price\\?"\s*:\s*(\d+)',r'"discountPrice"\s*:\s*(\d+)',r'"final_price_additional"[^}]*?"price"\s*:\s*(\d+)',r'([\d,]+)\s*원~?\s*최저가'])
+    info['original_price']=num(page,[r'\\?"1st_price\\?"\s*:\s*(\d+)',r'"(?:originalPrice|regularPrice|listPrice)"\s*:\s*(\d+)'])
+    info['sale_price']=num(page,[r'\\?"2nd_price\\?"\s*:\s*(\d+)',r'"(?:salePrice|sellingPrice|discountedPrice)"\s*:\s*(\d+)',r'"display_final_price"[^}]*?"discount_rate"\s*:\s*\d+.*?"final_price"[^}]*?"price"\s*:\s*(\d+)'])
+    info['discount_rate']=num(page,[r'"discount_rate"\s*:\s*(\d+)',r'"(?:discountRate|discountPercent)"\s*:\s*(\d+)'])
+    info['reviews']=num(page,[r'"review_count_text"\s*:\s*"\(([\d,]+)\)"',r'"(?:reviewCount|reviewsCount)"\s*:\s*(\d+)',r'리뷰\s*([\d,]+)'])
+    m=re.search(r'"(?:review_rating|rating|reviewScore|averageRating)"\s*:\s*([0-9.]+)',page) or re.search(r'★\s*([0-9.]+)',page)
+    info['rating']=round(float(m.group(1)),1) if m else None
     print('fetched:',info)
     return {k:v for k,v in info.items() if v is not None}
 
@@ -84,9 +90,8 @@ def price(x,hero=False):
 def card(x,hero=False,idx=1,total=1):
     cls='hero' if hero else 'card'
     badge='<span class="new">NEW ✦</span>' if hero else ''
-    count=f'<span class="count">{idx:02d} / {total:02d}</span>' if hero else ''
     return f'''<a class="{cls}" data-no="{x['no']}" data-price="{x.get('final_price') or x.get('sale_price') or 0}" data-rating="{x.get('rating') or 0}" data-category="{e(x.get('category',''))}" href="{e(x['url'])}" target="_blank" rel="noopener sponsored">
-<div class="cover"><img src="{e(x['cover'])}" alt="{e(x['name'])}">{badge}{count}</div>
+<div class="cover"><img src="{e(x['cover'])}" alt="{e(x['name'])}">{badge}</div>
 <div class="body"><div class="meta">{e(x.get('category',''))}</div>
 <div class="name">{e(x['name'])}</div>{price(x,hero)}
 <div class="row"><span class="buy">구매하기 ↗</span></div></div></a>'''
@@ -109,7 +114,6 @@ h1{{font-family:"Playfair Display",serif;font-size:42px;font-weight:500;letter-s
 a{{color:inherit;text-decoration:none}}.hero,.card{{display:block;background:#fffdf9;border:1px solid #e7dfd2;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(60,45,25,.06)}}
 .cover{{position:relative}}.cover img{{width:100%;height:auto;display:block;background:#eee}}
 .new,.no{{position:absolute;top:14px;left:14px;background:#fff;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800}}
-.count{{position:absolute;right:16px;bottom:13px;color:#fff;font-size:13px;text-shadow:0 1px 6px #0008}}
 .body{{padding:18px}}.meta{{font-size:12px;color:#8a8174}}.name{{font-size:27px;font-weight:800;line-height:1.28;margin:7px 0 10px;letter-spacing:-.03em}}
 .rating{{color:#f5a400;font-weight:700;font-size:14px}}.rating span{{color:#555;font-weight:500}}
 .orig{{margin-top:8px;color:#999}}.orig b{{color:#222}}.sale{{font-size:20px;font-weight:700;margin-top:2px}}
